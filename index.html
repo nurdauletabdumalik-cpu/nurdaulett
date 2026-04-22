@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="kk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BMI калькуляторы</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="card" aria-labelledby="title">
+        <header class="card__header">
+          <h1 id="title" class="title">BMI калькуляторы</h1>
+          <p class="subtitle">
+            Жасыңды, бойыңды және салмағыңды енгіз — BMI есептеп, кеңес беремін.
+          </p>
+        </header>
+
+        <form id="bmiForm" class="form" novalidate>
+          <div class="grid">
+            <label class="field">
+              <span class="field__label">Жас</span>
+              <input
+                id="age"
+                class="field__input"
+                type="number"
+                inputmode="numeric"
+                min="1"
+                max="120"
+                placeholder="Мысалы: 22"
+                required
+              />
+              <span class="field__hint">1–120 аралығы</span>
+            </label>
+
+            <label class="field">
+              <span class="field__label">Бой (см)</span>
+              <input
+                id="height"
+                class="field__input"
+                type="number"
+                inputmode="decimal"
+                min="50"
+                max="250"
+                placeholder="Мысалы: 175"
+                required
+              />
+              <span class="field__hint">50–250 аралығы</span>
+            </label>
+
+            <label class="field">
+              <span class="field__label">Салмақ (кг)</span>
+              <input
+                id="weight"
+                class="field__input"
+                type="number"
+                inputmode="decimal"
+                min="10"
+                max="300"
+                step="0.1"
+                placeholder="Мысалы: 68"
+                required
+              />
+              <span class="field__hint">10–300 аралығы</span>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button id="calcBtn" class="btn" type="submit">Есептеу</button>
+            <button id="resetBtn" class="btn btn--ghost" type="button">
+              Тазалау
+            </button>
+          </div>
+        </form>
+
+        <div id="result" class="result" aria-live="polite" hidden>
+          <div class="result__top">
+            <p class="result__bmi">
+              BMI:
+              <span id="bmiValue" class="result__bmiValue">0</span>
+            </p>
+            <span id="bmiBadge" class="badge">—</span>
+          </div>
+          <p id="advice" class="result__advice"></p>
+          <p id="note" class="result__note">
+            Ескерту: Бұл жалпы ақпарат. Денсаулыққа қатысты күмән болса, дәрігерге
+            қаралған дұрыс.
+          </p>
+        </div>
+
+        <p id="error" class="error" role="alert" hidden></p>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
